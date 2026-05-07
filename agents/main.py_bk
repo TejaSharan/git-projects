@@ -1,0 +1,79 @@
+import uvicorn
+from fastapi import FastAPI, Depends, HTTPException
+from sqlalchemy import Column, Integer, String, create_engine
+from sqlalchemy.orm import declarative_base, sessionmaker, Session
+
+# Database credentials
+user = "teja"
+password = "Teja123"
+host = "13.212.208.38"
+port = 3306
+database = "inventory"
+
+# 1. Update dialect to official mariadb connecto
+
+DATABASE_URL = f"mysql+pymysql://{user}:{password}@{host}:{port}/{database}"
+
+# 2. Setup Engine and SessionLocal
+engine = create_engine(DATABASE_URL, pool_pre_ping=True)
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+Base = declarative_base()
+
+# Models
+class Item(Base):
+    __tablename__ = "items"
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String(255), index=True)
+    description = Column(String(255), index=True)
+
+# Create tables
+Base.metadata.create_all(bind=engine)
+
+app = FastAPI()
+
+# 3. Database Dependency (Handles opening/closing connections)
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+# CRUD operations
+@app.post("/items/")
+async def create_item(name: str, description: str, db: Session = Depends(get_db)):
+    db_item = Item(name=name, description=description)
+    db.add(db_item)
+    db.commit()
+    db.refresh(db_item)
+    return db_item
+
+@app.get("/items/{item_id}")
+async def read_item(item_id: int, db: Session = Depends(get_db)):
+    item = db.query(Item).filter(Item.id == item_id).first()
+    if not item:
+        raise HTTPException(status_code=404, detail="Item not found")
+    return item
+
+@app.put("/items/{item_id}")
+async def update_item(item_id: int, name: str, description: str, db: Session = Depends(get_db)):
+    db_item = db.query(Item).filter(Item.id == item_id).first()
+    if not db_item:
+        raise HTTPException(status_code=404, detail="Item not found")
+    db_item.name = name
+    db_item.description = description
+    db.commit()
+    db.refresh(db_item)
+    return db_item
+
+@app.delete("/items/{item_id}")
+async def delete_item(item_id: int, db: Session = Depends(get_db)):
+    db_item = db.query(Item).filter(Item.id == item_id).first()
+    if not db_item:
+        raise HTTPException(status_code=404, detail="Item not found")
+    db.delete(db_item)
+    db.commit()
+    return {"message": "Item deleted successfully"}
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="0.0.0.0", port=8000)

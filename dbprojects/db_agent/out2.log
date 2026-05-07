@@ -1,0 +1,45 @@
+ * Serving Flask app 'backend'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.5.174:5000
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [06/May/2026 23:59:28] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [06/May/2026 23:59:33] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [06/May/2026 23:59:38] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [06/May/2026 23:59:43] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [06/May/2026 23:59:48] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [06/May/2026 23:59:53] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [06/May/2026 23:59:58] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:00:03] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:00:08] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:00:14] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:00:19] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:00:22] "GET /agents HTTP/1.1" 200 -
+127.0.0.1 - - [07/May/2026 00:00:24] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:00:28] "GET /agents HTTP/1.1" 200 -
+127.0.0.1 - - [07/May/2026 00:00:29] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:00:34] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:00:35] "GET /agents HTTP/1.1" 200 -
+127.0.0.1 - - [07/May/2026 00:00:37] "GET /agents HTTP/1.1" 200 -
+127.0.0.1 - - [07/May/2026 00:00:39] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:00:44] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:00:49] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:00:54] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:00:59] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:01:04] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:01:09] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:01:14] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:01:19] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:01:24] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:01:29] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:01:34] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:01:39] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:01:44] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:01:49] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:01:56] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:02:01] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:02:06] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:02:11] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/May/2026 00:02:16] "[33mGET /commands/8d12d028-a468-4903-a274-40abbf8607ce HTTP/1.1[0m" 404 -

@@ -1,0 +1,202 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2869
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\froman\fcharset0 Times-Roman;\f1\fnil\fcharset0 .AppleSystemUIFontMonospaced-Regular;\f2\fnil\fcharset0 HelveticaNeue;
+\f3\froman\fcharset0 Times-Bold;\f4\fmodern\fcharset0 Courier;\f5\froman\fcharset0 Times-Italic;
+\f6\fnil\fcharset0 .AppleSystemUIFontMonospaced-RegularItalic;\f7\fnil\fcharset0 .SFNS-Regular_wdth_opsz110000_GRAD_wght1F40000;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;\red255\green255\blue255;\red197\green197\blue197;
+\red212\green214\blue154;\red193\green193\blue193;\red194\green126\blue101;\red70\green137\blue204;\red89\green138\blue67;
+\red202\green202\blue202;\red82\green137\blue62;\red255\green255\blue255;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;\cssrgb\c100000\c100000\c100000;\cssrgb\c81569\c81569\c81569;
+\cssrgb\c86275\c86275\c66667;\cssrgb\c80000\c80000\c80000;\cssrgb\c80784\c56863\c47059;\cssrgb\c33725\c61176\c83922;\cssrgb\c41569\c60000\c33333;
+\cssrgb\c83137\c83137\c83137;\cssrgb\c38824\c59608\c30980;\csgray\c100000;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc0\levelnfcn0\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{decimal\}}{\leveltext\leveltemplateid1\'01\'00;}{\levelnumbers\'01;}\fi-360\li720\lin720 }{\listname ;}\listid1}
+{\list\listtemplateid2\listhybrid{\listlevel\levelnfc0\levelnfcn0\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{decimal\}}{\leveltext\leveltemplateid101\'01\'00;}{\levelnumbers\'01;}\fi-360\li720\lin720 }{\listname ;}\listid2}
+{\list\listtemplateid3\listhybrid{\listlevel\levelnfc0\levelnfcn0\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{decimal\}}{\leveltext\leveltemplateid201\'01\'00;}{\levelnumbers\'01;}\fi-360\li720\lin720 }{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat0\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid202\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li1440\lin1440 }{\listname ;}\listid3}
+{\list\listtemplateid4\listhybrid{\listlevel\levelnfc0\levelnfcn0\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{decimal\}}{\leveltext\leveltemplateid301\'01\'00;}{\levelnumbers\'01;}\fi-360\li720\lin720 }{\listname ;}\listid4}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}{\listoverride\listid3\listoverridecount0\ls3}{\listoverride\listid4\listoverridecount0\ls4}}
+\paperw11900\paperh16840\margl1440\margr1440\vieww17240\viewh11860\viewkind1
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs24 \cf2 \cb3 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 create a agent for a linux server which can execute commands remotely, with the hostname and ipaddress of the server as it's name which is sent to the backend code which can be use to send commands to the agent and execute the commands.\
+\
+\
+\pard\pardeftab720\partightenfactor0
+
+\fs19\fsmilli9756 \cf2 \strokec2 I have created the Linux agent, backend server, and an admin client for you to test and interact with the agents.\
+All files have been placed in the newly created\'a0
+\f1\fs17\fsmilli8780 \strokec4 /Users/tejasharan/projects/dbprojects/DB_Agent
+\f0\fs19\fsmilli9756 \strokec2 \'a0directory. Here is an overview of the components:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\partightenfactor0
+\ls1\ilvl0
+\f2\fs17\fsmilli8780 \cf2 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	1	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec4 backend.py
+\f0\fs19\fsmilli9756 \strokec2 : A Flask-based API that serves as the central command and control server. It accepts agent registrations, holds commands in a queue for each agent, and collects the command execution results.\
+\ls1\ilvl0
+\f2\fs17\fsmilli8780 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	2	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec4 agent.py
+\f0\fs19\fsmilli9756 \strokec2 : The agent script meant to run on the target Linux servers. On startup, it collects the server's\'a0
+\f1\fs17\fsmilli8780 \strokec4 hostname
+\f0\fs19\fsmilli9756 \strokec2 \'a0and\'a0
+\f1\fs17\fsmilli8780 \strokec4 ip address
+\f0\fs19\fsmilli9756 \strokec2 , concatenates them to use as its unique identifier, and registers with the backend. It then continuously polls the backend for new commands, executes them securely via subprocess, and returns the output (both stdout and stderr).\
+\ls1\ilvl0
+\f2\fs17\fsmilli8780 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	3	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec4 client.py
+\f0\fs19\fsmilli9756 \strokec2 : A simple interactive command-line interface that communicates with the backend. It allows you to list connected agents, send shell commands to a specific agent by its ID, and view the execution results.\
+\ls1\ilvl0
+\f2\fs17\fsmilli8780 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	4	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec4 requirements.txt
+\f0\fs19\fsmilli9756 \strokec2 : Contains the necessary Python packages (
+\f1\fs17\fsmilli8780 \strokec4 flask
+\f0\fs19\fsmilli9756 \strokec2 \'a0and\'a0
+\f1\fs17\fsmilli8780 \strokec4 requests
+\f0\fs19\fsmilli9756 \strokec2 ).\
+\pard\pardeftab720\sa60\partightenfactor0
+
+\fs21 \cf2 How to use it:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\partightenfactor0
+\ls2\ilvl0
+\f3\b\fs19\fsmilli9756 \cf2 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	1	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Install dependencies
+\f0\b0 :\uc0\u8232 
+\f2 bash\uc0\u8232 
+\f4\fs16\fsmilli8256 \strokec5 cd\strokec6  \strokec7 /Users/tejasharan/projects/dbprojects/DB_Agent\strokec2 \uc0\u8232 \strokec5 pip\strokec6  \strokec7 install\strokec6  \strokec8 -r\strokec6  \strokec7 requirements.txt\strokec2 \uc0\u8232 \u8232 
+\f1 \uc0\u8232 
+\fs19\fsmilli9756 \uc0\u8232 \u8232 
+\f0 \
+\ls2\ilvl0
+\f3\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	2	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Start the backend server
+\f0\b0 :\uc0\u8232 
+\f2 bash\uc0\u8232 
+\f4\fs16\fsmilli8256 \strokec5 python\strokec6  \strokec7 backend.py\strokec2 \uc0\u8232 \u8232 
+\f1 \uc0\u8232 
+\fs19\fsmilli9756 \uc0\u8232 \u8232 \u8232 
+\f5\i (This will run the Flask app on\'a0
+\f6\fs17\fsmilli8780 \strokec4 0.0.0.0:5000
+\f5\fs19\fsmilli9756 \strokec2 )
+\f0\i0 \
+\ls2\ilvl0
+\f3\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	3	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Start the agent
+\f0\b0 : On the same machine (or copy\'a0
+\f1\fs17\fsmilli8780 \strokec4 agent.py
+\f0\fs19\fsmilli9756 \strokec2 \'a0to your Linux server):\uc0\u8232 
+\f2 bash\uc0\u8232 
+\f4\fs16\fsmilli8256 \strokec9 # If running on the same machine\strokec2 \uc0\u8232 \strokec5 python\strokec6  \strokec7 agent.py\strokec2 \uc0\u8232 \u8232 \strokec9 # If running on a remote Linux server, you can pass the backend URL as an argument\strokec2 \uc0\u8232 \strokec5 python\strokec6  \strokec7 agent.py\strokec6  \strokec7 http://\strokec10 <\strokec7 YOUR_BACKEND_I\strokec6 P\strokec10 >\strokec7 :5000\strokec2 \uc0\u8232 \u8232 
+\f1 \uc0\u8232 
+\fs19\fsmilli9756 \uc0\u8232 \u8232 
+\f0 \
+\ls2\ilvl0
+\f3\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	4	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Send commands via the client
+\f0\b0 : Open a new terminal window:\uc0\u8232 
+\f2 bash\uc0\u8232 
+\f4\fs16\fsmilli8256 \strokec5 python\strokec6  \strokec7 client.py\strokec2 \uc0\u8232 \u8232 
+\f1 \uc0\u8232 
+\fs19\fsmilli9756 \uc0\u8232 \u8232 \u8232 
+\f0 Follow the interactive prompts to view your registered agent and schedule a shell command (e.g.,\'a0
+\f1\fs17\fsmilli8780 \strokec4 ls -l
+\f0\fs19\fsmilli9756 \strokec2 \'a0or\'a0
+\f1\fs17\fsmilli8780 \strokec4 uname -a
+\f0\fs19\fsmilli9756 \strokec2 ). Wait a few seconds, refresh the client, and you'll see the command output returned from the agent!\
+\pard\pardeftab720\partightenfactor0
+
+\f7\fs26 \cf2 \strokec6 \
+\
+\
+############################################################\
+###################################################
+\f2\fs22 \cf11 \strokec11 \
+\pard\pardeftab720\partightenfactor0
+\cf2 \cb12 \
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs19\fsmilli9756 \cf2 \strokec2 make it more interactive by automatically listing all the servers connected with the hostname and IP and then when I select a server it should stay on the server and when I execute a command it should bring  back the result without me refreshing mnually \
+\pard\pardeftab720\partightenfactor0
+
+\fs24 \cf2 \strokec2 \
+\
+\pard\pardeftab720\partightenfactor0
+
+\fs19\fsmilli9756 \cf2 \strokec2 I have updated both the\'a0
+\f1\fs17\fsmilli8780 \strokec4 backend.py
+\f0\fs19\fsmilli9756 \strokec2 \'a0and\'a0
+\f1\fs17\fsmilli8780 \strokec4 client.py
+\f0\fs19\fsmilli9756 \strokec2 \'a0files to support an interactive shell-like experience.\
+Here are the specific changes made:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\partightenfactor0
+\ls3\ilvl0
+\f2\fs17\fsmilli8780 \cf2 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	1	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec4 backend.py
+\f3\b\fs19\fsmilli9756 \strokec2 \'a0Update
+\f0\b0 : Added a new endpoint (
+\f1\fs17\fsmilli8780 \strokec4 GET /result/<agent_id>/<cmd_id>
+\f0\fs19\fsmilli9756 \strokec2 ) that allows the client to fetch the specific execution status and result of a single command without pulling the entire list of agents.\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\partightenfactor0
+\ls3\ilvl0
+\f3\b \cf2 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	2	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Interactive\'a0
+\f2\b0\fs17\fsmilli8780 \strokec4 client.py
+\f3\b\fs19\fsmilli9756 \strokec2 \'a0Redesign
+\f0\b0 :\
+\pard\tx940\tx1440\pardeftab720\li1440\fi-1440\partightenfactor0
+\ls3\ilvl1
+\f3\b \cf2 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Auto-Listing
+\f0\b0 : The client automatically lists all connected servers as a numbered menu.\
+\ls3\ilvl1
+\f3\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Agent Selection
+\f0\b0 : You select an agent by simply entering its number.\
+\ls3\ilvl1
+\f3\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Interactive Prompt
+\f0\b0 : Once connected, it drops you into a custom prompt (e.g.,\'a0
+\f1\fs17\fsmilli8780 \strokec4 hostname_192.168.1.10> 
+\f0\fs19\fsmilli9756 \strokec2 ) that stays focused on that single server.\
+\ls3\ilvl1
+\f3\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Auto-Wait for Results
+\f0\b0 : When you type a command and hit enter, the client now automatically polls the backend until the agent finishes execution and then streams the result back to your terminal seamlessly, mimicking a true remote SSH session.\
+\ls3\ilvl1
+\f3\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Exit Command
+\f0\b0 : Type\'a0
+\f1\fs17\fsmilli8780 \strokec4 exit
+\f0\fs19\fsmilli9756 \strokec2 \'a0when you're done interacting with that specific agent to return to the main selection menu.\
+\pard\pardeftab720\sa60\partightenfactor0
+
+\fs21 \cf2 \strokec2 How to use the updated version:\
+\pard\pardeftab720\partightenfactor0
+
+\fs19\fsmilli9756 \cf2 \strokec2 If your backend is already running, you'll need to restart it so it registers the new result-fetching endpoint.\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\partightenfactor0
+\ls4\ilvl0\cf2 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	1	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Stop the backend server if it's currently running, then start it again:
+\f2 bash\uc0\u8232 
+\f4\fs16\fsmilli8256 \strokec5 python\strokec6  \strokec7 backend.py\strokec2 \uc0\u8232 \u8232 
+\f1 \uc0\u8232 
+\fs19\fsmilli9756 \uc0\u8232 \u8232 
+\f0 \
+\ls4\ilvl0\kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	2	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Restart your agent (if it disconnected):
+\f2 bash\uc0\u8232 
+\f4\fs16\fsmilli8256 \strokec5 python\strokec6  \strokec7 agent.py\strokec2 \uc0\u8232 \u8232 
+\f1 \uc0\u8232 
+\fs19\fsmilli9756 \uc0\u8232 \u8232 
+\f0 \
+\ls4\ilvl0\kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	3	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Run the updated client:
+\f2 bash\uc0\u8232 
+\f4\fs16\fsmilli8256 \strokec5 python\strokec6  \strokec7 client.py\strokec2 \uc0\u8232 \u8232 
+\f1 \uc0\u8232 
+\fs19\fsmilli9756 \uc0\u8232 \u8232 
+\f0 \
+\pard\pardeftab720\partightenfactor0
+\cf2 You can now select the server from the menu and start typing commands directly into the prompt! It will hold the prompt and bring back the remote output right away.\
+\pard\pardeftab720\partightenfactor0
+
+\f7\fs26 \cf2 \strokec6 \
+}
